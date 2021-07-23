@@ -1,0 +1,90 @@
+# Connect Four
+
+<p align="center">
+  <img src="docs/images/connect_four.png" width="47%"/>
+</p>
+
+## Game rules
+
+Each of the players selects a column via the gui in which a stone is placed. Every stone has the corresponding player color to indicate to whom
+a stone belongs. The goal is to align a set amount of stones (usually 4) in a connected line. The player who achieves this first wins.
+Therefore it is not only important to align the own stones in a line but also disturb potential lines of other players.
+[more](https://en.wikipedia.org/wiki/Connect_Four)
+
+## Options
+The game can be restated at any point. Other than that the player can select the column they want to add a stone to.
+
+## Implementation details
+
+This section contains details on how the main functionalities were implemented.
+
+### Initialisation
+
+To save the current state of the field an array of ```width * height``` is needed in which the current player index is saved.
+In the beginning each index is 0 since noone has a placed stone yet. When a slot is selected the corresponding field in the array is set 
+to the player index, which also allows to index an array for player colors directly (```colors[field[x][y] - 1]```).
+
+### Row selection
+The column (x) to which a stone should be added is selected by the gui, but the row (y) needs to be calculated since the player is neither allowed nor able to choose it. This is done by iterating from the top of the column downwards until a taken slot is found or the bottom is reached.
+This is possible since stones cant be removed and therefore the space above the top stone is the searched rowposition.
+
+```
+% Obacht: In this example 0 is the top most position, returns -1 if column is full
+function getYFromX(x) {
+    for (var y = 0; y < FIELD_HEIGHT; y++) {
+        if (complField[y][x] != EMPTY) {
+            return y - 1;
+        }
+    }
+    return FIELD_HEIGHT - 1;
+}
+```
+
+### Wincondition
+
+Many games have a condition with which the game concludes and possibly someone wins.
+In this example a player needs to have four stone in a connected line.
+This needs to be checked after every taken move, but only for the current player since any other player would
+already have won in a previous turn if the player had be successfull. Furthermore only the current added stone
+needs to be part of the line for the same reason.
+
+To have a connected line it can be tested if there are X succeeding stones in one of the 8 possible directions (top, bot, left, right, diagonals).
+By testing beginning from the ```current_position - X * dir``` upto ```current_position + X * dir``` it is possible to reduce the tested
+directions to 4, since each direction is mirrored (symmetrical) to one other direction.
+While a direction is selected and the positions are iterated the amount of succeeding stones is counted, if there is a stone that does not have 
+the same index as the ```current_position``` than the counter is reset to 0. Therefore the counter is greater or equal to 4 if a line was found.
+This needs to be done for all 4 directions.
+
+```
+function checkGameover(x, y) {
+    var count = 0;
+    var maxCount = 0;
+    % Define directions
+    var directions = [
+        0, 1,
+        1, 1,
+        1, 0,
+        1, -1
+    ]
+    % Iterate directions
+    for (var dirIdx = 0; dirIdx < directions.length; dirIdx += 2) {
+        count = 0;
+        maxCount = 0;
+        % Count succeeding stones
+        for (var wp = -WINNING_PIECES + 1; wp < WINNING_PIECES; wp++) {
+            var nx = x + directions[dirIdx] * wp;
+            var ny = y + directions[dirIdx + 1] * wp;
+            if (nx < 0 || nx >= FIELD_WIDTH || ny < 0 || ny >= FIELD_HEIGHT || complField[ny][nx] != activePlayer + 1) {
+                count = 0;
+            } else {
+                count++;
+                maxCount = count;
+            }
+        }
+        if (maxCount >= WINNING_PIECES) {
+            gameover = true;
+        }
+    }
+}
+```
+
