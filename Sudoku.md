@@ -172,13 +172,13 @@ for (var idx = 0; idx < spaces.length; idx++) {
         }
         indices[tmpIdx]++;
 
-        % Restart the idx counter since the solution for the spaces did not work
-        idx = -1;
-
         % Reverse not valid solution
-        for (var idx2 = 0; idx2 < spaces.length; idx2++) {
+        for (var idx2 = 0; idx2 <= idx; idx2++) {
             complField[spaces[idx2][1]][spaces[idx2][0]] = EMPTY;
         }
+
+        % Restart the idx counter since the solution for the spaces did not work
+        idx = -1;
     }
 }
 ```
