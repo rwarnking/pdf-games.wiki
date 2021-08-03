@@ -164,12 +164,13 @@ for (var idx = 0; idx < spaces.length; idx++) {
     % When the field is not valid increase indices and reset complField and idx
     if (!isFieldValid(spaces[idx][0], spaces[idx][1])) {
         var tmpIdx = idx;
-        % For each index that is bigger than the candidates length
-        % the next cell should be increased and the last one should
-        % be reset to zero. This allows for checking all combinations
+        % This allows for checking all combinations:
+        % For each index that is bigger than the candidates length 
+        % is reset to zero. 
         for (; indices[tmpIdx] + 1 >= candidates[tmpIdx].length; tmpIdx--) {
             indices[tmpIdx] = 0;
         }
+        % The first cell that is not bigger than candidate length is incremented
         indices[tmpIdx]++;
 
         % Reverse not valid solution
