@@ -19,7 +19,7 @@ while the placements needs to follow these rules:
 
 A new sudoku can be generated at any point via the gui using the specified amount of predefined cells.
 Furthermore the solution of the current sudoku can be shown or a hint can be obtained yielding one revealed cell.
-Shown solutions or hints as well as own input can be reset using the gui.
+Shown solutions or hints as well as own inputs can be reset using the gui.
 It is also possible to input an user defined sudoku.
 
 ## Implementation details
@@ -34,9 +34,9 @@ This game needs three arrays in the size of the gamefield to save all important 
 - the solution
 
 Alternativly it would also be possible to recalculate the solution everytime the hint/solution button is used
-but this would leed the redundant calculation if the user uses these function more than once, which might
+but this would leed to redundant calculations if the user uses these function more than once, which might
 happen espacially since the hint function is designed to be used mutliple times.
-It might also be possible to only save the difference betwenn the three states, but to ease the implementation
+It would also be possible to only save the difference between the three states, but to ease the implementation
 this approach was not chosen.
 
 In the beginning these arrays are initialised with ```EMPTY```,
@@ -94,7 +94,7 @@ OBACHT: The current user input is not used when solving the sudoku
 
 To improve the speed the first step is to reduce the tested inputs to these
 that are valid, meaning that first of all a list is created of all empty cells.
-Only these can be changed. For each of these cells a list of candidates is
+Only these can be modified. For each of these cells a list of candidates is
 created which are guaranteed to not break the rules if they would be used.
 
 OBACHT: If one of these candidate lists is empty the sudoku can not be solved.
@@ -105,11 +105,11 @@ var candidates = [];
 % Helper array to mark all numbers that are disallowed
 var disallowed = [];
 for (var i = 0; i < 9; i++) {
-    disallowed.push(true);
+    disallowed.push(false);
 }
 
 % Check the row for all numbers that are set
-% Set disallowed[num - 1] = false;
+% Set disallowed[num - 1] = true;
 ...
 % Check the column for all numbers that are set
 ...  
@@ -119,14 +119,14 @@ for (var i = 0; i < 9; i++) {
 % Get candidates
 var tmpCnd = [];
 for (var i = 0; i < disallowed.length; i++) {
-    if (disallowed[i]) {
+    if (!disallowed[i]) {
         tmpCnd.push(i + 1);
     }
 }
 candidates.push(tmpCnd);
 ```
 
-In the main step all cells of the empty-list are iterated an filled.
+In the main step all cells of the empty-list are iterated and filled.
 Each iteration a new candidates is checked, by testing wether the field is still valid.
 This is needed even though the list only contains numbers that were already checked, 
 because the solution algorithm adds new values to the field and therefore
@@ -134,15 +134,28 @@ the numbers from the list might not be correct anymore.
 For testing the field it is sufficient to only validate the last entered candidate.
 If the candidate is valid the next space can be filled, otherwise an
 other combination needs to be tested.
-It is important to keep track which combination where already used.
+It is important to keep track which combinations were already used.
 
 In this implementation a loop is used which runs until all cells are filled.
-Each time a non valid solution was found, all filled cells are returned to empty.
-Therefore keeping the mainloop running. 
-To move the test forward an additional array (```indices```) is used which keeps track of the currently
-used index of every candidate for every empty cell (space). 
-Everytime a value in the ```indices``` array is greater than the max amount of candidates for that cell
-the index is returned to ```0``` and the next bigger index is increased.
+The current combination is saved in form of an additional array (```indices```) 
+which keeps track of the currently used index of every candidate for every empty cell (space).
+Each time a non valid solution was found, the current cell value is replaced by the next candidate
+and the index is increased. This keeps the mainloop running. 
+Should a value in the ```indices``` array be greater than the max amount of candidates for that cell
+the current index is returned to ```0``` and the previous index is increased.
+Now the values of the cells get modified according to the new indices.
+This allows for testing all combinations while discarding a combination as soon as the first
+invalid value is found. 
+
+This algorithm is inspired by counting with binary numbers:
+
+- 000
+- 001
+- 010
+- 011
+- 100
+- 110
+- 111
 
 ```
 % Complete algorithm
@@ -187,7 +200,7 @@ for (var idx = 0; idx < spaces.length; idx++) {
 ### Example
 
 This example shows the use of the algorithm on a sudoku after filling the diagonal 3x3 boxes:
-The ```x``` marks the first occurance of an ```hard-reset```, the exmple is only shown up until that point.
+The ```x``` marks the first occurance of an ```hard-reset```, the example is only shown up until that point.
 
 | 4 | 8 | 6 |   |   |   |   |   |   |
 |---|---|---|---|---|---|---|---|---|
@@ -239,17 +252,8 @@ candidates = [
 The candidate indices array does only contain zeros:
 
 ```
-indices = [
-   0, 0, 0, 0, 0, 0, 
-   0, 0, 0, 0, 0, 0, 
-   0, 0, 0, 0, 0, 0, 
-   0, 0, 0, 0, 0, 0, 
-   0, 0, 0, 0, 0, 0, 
-   0, 0, 0, 0, 0, 0, 
-   0, 0, 0, 0, 0, 0, 
-   0, 0, 0, 0, 0, 0, 
-   0, 0, 0, 0, 0, 0
-]
+% Index array with a 0 for every empty cell (54 in this example)
+indices = [0, 0, 0, ..., 0, 0]
 ```
 
 Now the main loop starts:
