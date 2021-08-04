@@ -23,7 +23,38 @@ This section contains details on how the main functionalities were implemented.
 
 ### Initialisation and restart
 
-To distribute the symbols randomly to the field, every symbol is pushed to a list twice.
+A simple 2D array for the field is needed.
+To improve the visual quality this implementation uses UTF-8 instead of
+ASCII symbols. This is done by predefining an array of hexcodes for selected symbols.
+
+OBACHT: Only a few UTF-8 symbol codes work!
+
+```
+% Symbol array
+const MEMORY_SYMBOLS = [
+    0x260E, % telefon
+    0x261E, % hand white
+    0x261B, % hand black
+    0x263B, % smilie
+    0x266B, % note
+    0x2702, % scissors
+    0x2712, % pencil
+    0x2706, % telefon2
+    0x2707, % video
+    0x2708, % plane
+    0x2709, % mail
+    0x2756, % diamond
+    0x271F, % cross
+];
+```
+
+These can then be written to the field value:
+```
+field.value = String.fromCharCode(PLAYER_SYMBOLS[0]);
+```
+
+The symbols are then need to be randomly distributed to the field.
+First every symbol is pushed to a list twice.
 Afterwards this list is used to randomly select one of these entries, remove it and push it to the field
 together with an indicator wether this slot was already removed.
 
@@ -48,7 +79,6 @@ for (var row = 0; row < FIELD_HEIGHT; row++) {
     complField.push(tmp);
 }
 ```
-
 
 ### Reveal a slot
 
