@@ -7,7 +7,7 @@
 ## Game rules
 
 Sudoku is a logic-based number-placement puzzle.
-The objective is to fill all empty spots with a digit from 1 to 9,
+The objective is to fill all empty cells with a digit from 1 to 9,
 while the placements needs to follow these rules:
 1. Each row can only contain each digit once
 2. Each column can only contain each digit once
@@ -20,26 +20,26 @@ while the placements needs to follow these rules:
 A new sudoku can be generated at any point via the gui using the specified amount of predefined cells.
 Furthermore the solution of the current sudoku can be shown or a hint can be obtained yielding one revealed cell.
 Shown solutions or hints as well as own inputs can be reset using the gui.
-It is also possible to input an user defined sudoku.
+It is also possible to input a user defined sudoku.
 
 ## Implementation details
 
 This section contains details on how the main functionalities were implemented.
 
-### Initialisation
+### Initialization
 
 This game needs three arrays in the size of the gamefield to save all important data. These arrays are used for:
 - the current state
 - the start state
 - the solution
 
-Alternativly it would also be possible to recalculate the solution everytime the hint/solution button is used
-but this would leed to redundant calculations if the user uses these function more than once, which might
-happen espacially since the hint function is designed to be used mutliple times.
-It would also be possible to only save the difference between the three states, but to ease the implementation
+Alternativly it would also be possible to recalculate the solution every time the hint/solution button is used,
+but this would lead to redundant calculations if the user calls these functions more than once, which is likely
+to happen since the hint function is designed to be used mutliple times.
+It would also be possible to only save the difference between the three states, but to simplify the implementation
 this approach was not chosen.
 
-In the beginning these arrays are initialised with ```EMPTY```,
+In the beginning these arrays are initialised with `EMPTY`,
 afterwards the sudoku is generated and overrides these values.
 
 #### Generate Sudoku
@@ -83,16 +83,15 @@ for (var count = NUMBERS * NUMBERS; count > num_elements; count--) {
 }
 ```
 
-
 ### Solve the sudoku
 
 Solving the sudoku is the most expensive operation of this application,
-since it is necessary to check all possible combinations of inputs, until a 
-valid solution was found.
+since it is necessary to check all possible combinations of inputs until a 
+valid solution is found.
 
 OBACHT: The current user input is not used when solving the sudoku
 
-To improve the speed the first step is to reduce the tested inputs to these
+To improve the speed the first step is to reduce the tested inputs to those
 that are valid, meaning that first of all a list is created of all empty cells.
 Only these can be modified. For each of these cells a list of candidates is
 created which are guaranteed to not break the rules if they would be used.
@@ -126,24 +125,24 @@ for (var i = 0; i < disallowed.length; i++) {
 candidates.push(tmpCnd);
 ```
 
-In the main step all cells of the empty-list are iterated and filled.
-Each iteration a new candidates is checked, by testing wether the field is still valid.
+In the main step all cells of the empty-list are iterated over and filled.
+Each iteration, a new candidates is checked by testing wether the field is still valid.
 This is needed even though the list only contains numbers that were already checked, 
 because the solution algorithm adds new values to the field and therefore
 the numbers from the list might not be correct anymore.
-For testing the field it is sufficient to only validate the last entered candidate.
-If the candidate is valid the next space can be filled, otherwise an
-other combination needs to be tested.
+For testing the field, it is sufficient to only validate the last entered candidate.
+If the candidate is valid the next space can be filled, otherwise a
+different combination needs to be tested.
 It is important to keep track which combinations were already used.
 
 In this implementation a loop is used which runs until all cells are filled.
-The current combination is saved in form of an additional array (```indices```) 
+The current combination is saved in the form of an additional array (`indices`) 
 which keeps track of the currently used index of every candidate for every empty cell (space).
-Each time a non valid solution was found, the current cell value is replaced by the next candidate
-and the index is increased. This keeps the mainloop running. 
-Should a value in the ```indices``` array be greater than the max amount of candidates for that cell
-the current index is returned to ```0``` and the previous index is increased.
-Now the values of the cells get modified according to the new indices.
+Each time an invalid solution is found, the current cell value is replaced by the next candidate
+and the index is increased. This keeps the main loop running. 
+Should a value in the `indices` array be greater than the max amount of candidates for that cell,
+the current index is reset to `0` and the previous index is increased.
+Now the values of the cells are modified according to the new indices.
 This allows for testing all combinations while discarding a combination as soon as the first
 invalid value is found. 
 
@@ -200,7 +199,7 @@ for (var idx = 0; idx < spaces.length; idx++) {
 ### Example
 
 This example shows the use of the algorithm on a sudoku after filling the diagonal 3x3 boxes:
-The ```x``` marks the first occurance of an ```hard-reset```, the example is only shown up until that point.
+The `x` marks the first occurence of an `hard-reset`, the example is only shown up until that point.
 
 | 4 | 8 | 6 |   |   |   |   |   |   |
 |---|---|---|---|---|---|---|---|---|
@@ -213,8 +212,8 @@ The ```x``` marks the first occurance of an ```hard-reset```, the example is onl
 |   | x |   |   |   |   | 1 | 2 | 3 |
 |   |   |   |   |   |   | 4 | 9 | 6 |
 
-The spaces looks like this:
-Each row having 6 empty fields.
+The spaces array looks like this:
+Each row has 6 empty fields.
 
 ```
 spaces = [
@@ -233,7 +232,7 @@ spaces = [
 ```
 
 The partial candidates array:
-Each cell having atleast three possible options.
+Each cell has at least three possible options.
 
 ```
 candidates = [
