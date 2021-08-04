@@ -22,17 +22,37 @@ This section contains details on how the main functionalities were implemented.
 The main component is the particle array to which a set amount of particles are added.
 A particle consists of a lifestate, a position and a symbolindex (```[DEAD, [0, 0], 0]```).
 The lifestate defines wether the particle is used and should be shown or if it can be recycled.
-This attribute might for example change when the particle leaves the view screen.
-The position defines where on the screen the particle is rendered (in screen coordinates) and the symbolindex 
+This attribute can for example be changed when the particle leaves the view screen.
+The position defines where on the screen the particle is rendered (in document coordinates) and the symbolindex 
 defines which symbol is shown, allowing for similar behaviour as in an [texture atlas](https://en.wikipedia.org/wiki/Texture_atlas).
 
-OBACHT: For each particle a ```TextField```-component is needed which bounding box can be altered. Similar to this:
+The symbolindex is used to select one symbol from an array of UTF-8 symbol codes.
+Similar to these:
+```
+const SYMBOLS = [
+    0x2717,
+    0x274D,
+    0x2730,
+];
+```
+OBACHT: Only a few UTF-8 symbol codes work!
+
+These can then be written to the field value:
+```
+field.value = String.fromCharCode(SYMBOLS[0]);
+```
+
+Besides the particle array inside the javascript each particle needs a ```TextField```-component
+which bounding box can be altered. Similar to this:
+
 ```
 \xintFor* #1 in {\xintSeq{0}{\particleCount-1}} \do {%
     \TextField[bordercolor=white, name=particle#1, readonly=true]{}%
 }
 ```
+
 To make it invisible after startup the bounding box is changed as soon as possible:
+
 ```
 var field = this.getField("particle" + idx);
 field.rect = [0, 0, 0, 0];
@@ -66,3 +86,5 @@ var rect = [
 ];
 field.rect = rect;
 ```
+
+Furthermore the ````field.value``` needs to be updated when the symbol should change over time.
