@@ -6,16 +6,16 @@
 
 ## Game rules
 
-In this game multiple player compete to get the most pair.
-Each pair contains two cards with the same symbol on it.
-At the beginning all cards are hidden and each player can reveal two of them when it is their turn.
+In this game multiple players compete to find the most pairs of matching cards.
+Each pair consists of two cards with the same symbol.
+At the beginning, all cards are hidden and each player can reveal two of them when it is their turn.
 After the reveal both are hidden again if they do not match or they are removed if they do.
-In that case the reveiling player gets another turn.
+In that case the revealing player gets another turn.
 The game ends when all pairs were found.
 [more](https://en.wikipedia.org/wiki/Concentration_(card_game))
 
 ## Options
-The game can be restated at any point and each field can be clicked on to select it. Other than that the points of each player are shown.
+The game can be restarted at any point and each field can be clicked on to select it. Other than that, the points of each player are shown.
 
 ## Implementation details
 
@@ -24,8 +24,8 @@ This section contains details on how the main functionalities were implemented.
 ### Initialisation and restart
 
 A simple 2D array for the field is needed.
-To improve the visual quality this implementation uses UTF-8 instead of
-ASCII symbols. This is done by predefining an array of hexcodes for selected symbols.
+To improve the visual quality, this implementation uses UTF-8 instead of
+ASCII symbols. This is done by using a predefining array of hexcodes for selected symbols.
 
 OBACHT: Only a few UTF-8 symbol codes work!
 
@@ -53,9 +53,9 @@ These can then be written to the field value:
 field.value = String.fromCharCode(PLAYER_SYMBOLS[0]);
 ```
 
-The symbols are then need to be randomly distributed to the field.
+The symbols then need to be randomly distributed in the field.
 First every symbol is pushed to a list twice.
-Afterwards this list is used to randomly select one of these entries, remove it and push it to the field
+Afterwards, this list is used to randomly select one of these entries, remove it and push it to the field
 together with an indicator wether this slot was already removed.
 
 ```
@@ -90,7 +90,7 @@ The implementation needs to save the current state. These states can be:
 3. Currently two cards/slots selected
 
 Dependent on this state the action will differ.
-If no card was selected nothing should happen besides saving the current position that was clicked on as the first card.
+If no card was selected, nothing should happen besides saving the current position that was clicked on as the first card.
 ```
 lastField = [x, y];
 ```
@@ -103,10 +103,10 @@ and check wether the cards match:
 ```
 var match = complField[lastField[1]][lastField[0]][0] == complField[beforeLastField[1]][beforeLastField[0]][0]
 ```
-If they do add to the point counter of the current player, otherwise advance the player.
+If they do, increment the point counter of the current player, otherwise advance the player.
 
-The last possible case is when there are already two cards selected. This case is needed so the cards can be removed after they matched,
-but are not removed before every player were able to see that they match. Furthermore this case can be used to determine the 
-wether the game is over using a counter of found pairs comparing to the maximum amount of pairs that can be found.
+The last possible case is when there are already two cards selected. This case is needed so the cards can be removed after they were matched,
+but are not removed before every player was able to see that they match. Furthermore, this case can be used to determine 
+whether the game is over, using a counter of found pairs and comparing that to the maximum number of pairs that can be found.
 
-OBACHT: If the card was already removed none of these things should happen.
+OBACHT: If the card was already removed, none of these things should happen.
