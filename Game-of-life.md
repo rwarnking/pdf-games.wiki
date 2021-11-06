@@ -4,14 +4,14 @@
   <img src="docs/images/gameoflife.png" width="47%"/>
 </p>
 
-Conways game of life is a cellular automaton.
-After the initial input the application will run on itself and without further interaction.
-Dependent on the state the field will evolve based on certain rules.
+Conway's game of life is a cellular automaton.
+After the initial input, the application will run by itself and without further interaction.
+Depending on its current state, the field will evolve based on certain rules.
 [more](https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life)
 
 ## Rules
 Every cell can either be ```DEAD``` or ```ALIVE```.
-The rules use the state if the neighbourhood of a cell to determine the state of itself in the next step.
+The rules use the state of the neighbourhood of a cell to determine the state of the cell in the next step.
 There are four rules:
 - Any ```ALIVE``` cell with fewer than two ```ALIVE``` neighbours becomes a ```DEAD``` cell (underpopulation).
 - Any ```ALIVE``` cell with two or three ```ALIVE``` neighbours stays ```ALIVE```.
@@ -59,7 +59,7 @@ This section contains details on how the main functionalities were implemented.
 ### Swap chain
 
 Since the complete field needs to be updated each frame a swap chain consisting of two arrays is used.
-Each frame the complete arrays is transfered to the current other array using the game rules. 
+Each frame, the complete array is transfered to the current other array using the game rules. 
 
 ```
 var complField1 = new Array();
@@ -71,7 +71,7 @@ Furthermore it is important to remember that the complete field needs to be redr
 
 ### Rule test
 
-Each frame every cell in the field must be tested corresponding to the game rules.
+Each frame, every cell in the field must be tested corresponding to the game rules.
 
 ```
 % Select the cell x-y of the current field
@@ -81,7 +81,7 @@ if (fieldIdx == 1) {
     state = complField1[y][x];
 }
 
-% Get the amount of neighbours for the cell x-y
+% Get the number of neighbours for the cell x-y
 var n = getNeighbourCount(x, y);
 % Rules for when a cell is dead or alive
 if (state == DEAD && n == 3) {
