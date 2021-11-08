@@ -312,8 +312,8 @@ var myVar = AFMakeNumber(\fieldHeight);
 
 ### Math
 
-As mentioned before, the javascript `Math` library is available.
-However, Math.trunc is not available.
+As mentioned before, the javascript `Math` library is mostly available.
+However, Math.trunc and Math.sign are not available.
 
 OBACHT: The modulo operator (`%`) needs to be escaped since it is recognised as a latex comment
 otherwise (`\%`).
