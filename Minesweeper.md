@@ -6,31 +6,31 @@
 
 ## Game rules
 
-This is a logic based puzzle game.
-The goal is to reveal as much fields as possible without revealing a mine.
-These mines are distributed randomly. Everytime a field is revealed it shows a counter
-of how many mines are in the neighbourhood allowing for logicall deduction where
+This is a logic-based puzzle game.
+The goal is to reveal as many fields as possible without revealing a mine.
+These mines are distributed randomly. Every time a field is revealed, it shows a counter
+of how many mines are in its neighbourhood allowing for logical deduction where
 a mine can be.
 [more](https://de.wikipedia.org/wiki/Minesweeper)
 
 ## Options
 
-The game can be restated at any point via the gui using the specified mine percentage.
-Furthermore the selection mode can be toggled allowing for marking cells as potential mines or revealing a cell.
+The game can be restarted at any point via the gui using the specified mine percentage.
+Furthermore, the selection mode can be toggled allowing for marking cells as potential mines or revealing a cell.
 
 ## Implementation details
 
 This section contains details on how the main functionalities were implemented.
 
-### Initialisation
+### Initialization
 
-For the field an 2d-array is needed that saves three variables:
+For the field a 2d-array is needed that saves three variables:
 1. Is the field ```HIDDEN``` or ```VISIBLE```
 2. Is the field a ````MINE``` or ```EMPTY````
 3. Is the field ```LOCK```ed
 At the beginning every cell should be ```[HIDDEN, EMPTY, !LOCK]```
 
-After that the mines need to be distributed. Therefore the amount of mines is calculated and looped over.
+After that, the mines need to be distributed. Consequently, the amount of mines is calculated and looped over.
 For each mine a random position is generated. 
 
 ```
@@ -44,12 +44,12 @@ for (var i = 0; i < mines; i++) {
 }
 ```
 
-Afterwards every cell of the array needs to be iterated to calculate the mine count of the cell.
-For this the neighbourhood is checked for mines and the counter of the cell (```complField[y][x][1]```) is increased,
-leading to a ```0``` value (```EMPTY```) if there are no mines present or a value ```> 0``` if there were any. 
+Afterwards, every cell of the array needs to be iterated over to calculate the mine count of the cell.
+To that end, the neighbourhood is checked for mines and the counter of the cell (```complField[y][x][1]```) is increased,
+leading to a ```0``` value (```EMPTY```) if there are no mines present or a value ```> 0``` if there are any. 
 
 ```
-% For each field that is not a mine calc the mine count
+% For each field that is not a mine, calc the mine count
 for (var x = 0; x < FIELD_WIDTH; x++) {
     for (var y = 0; y < FIELD_HEIGHT; y++) {
         % Ignore fields with mine on it
@@ -74,18 +74,18 @@ for (var x = 0; x < FIELD_WIDTH; x++) {
 
 ### Reveal field
 
-The player is able to click on a cell to select it, the ```x-y``` position is used to interact with the field.
-Depending on the mode the cell is either made ```VISIBLE``` or (un)```LOCK```ed.
-If the cell is ```LOCK```ed interaction other than un```LOCK```ing it is not possible.
+The player is able to click on a cell to select it; the ```x-y``` position is used to interact with the field.
+Depending on the mode, the cell is either made ```VISIBLE``` or (un)```LOCK```ed.
+If the cell is ```LOCK```ed, interactions other than un```LOCK```ing it are not possible.
 When the revealed cell is a ```MINE``` the game is over and can only be restarted.
 Otherwise the cell is revealed. If the value of this cell is ```EMPTY``` there are no mines nearby, therefore
-the neighbourhood must be recursivly revealed untill there are no further ```EMPTY``` cells in the neighbourhood.
+the neighbourhood must be recursivly revealed untill there are no further ```EMPTY``` cells in the neighborhood.
 This can be done using a stack.
 
 ```
 var stack = [[x, y]];
 % For each nh-field put it on a stack unless it is already visible.
-% Iterate the stack and reveal the fields.
+% Iterate over the stack and reveal the fields.
 while (stack.length > 0) {
     var elem = stack.pop();
     for (var xx = elem[0] - 1; xx <= elem[0] + 1; xx++) {
@@ -113,11 +113,11 @@ while (stack.length > 0) {
 ### Win condition
 
 Every time a cell is revealed a counter needs to be increased. This counter allows to check how many
-cells are already visible. When all cells are visible that are not mines the game is won. Therefore
+cells are already visible. When all cells that are not mines are visible, the game is won. Therefore
 the counter is compared to ```#totalcells - #mines```.
 
 ### Drawing
 
-Since the cellvalue (```complField[yy][xx][1]```) lies between ```0``` and ```8``` this value can be used directly to 
-access a color array in which different colors are specified for each possible value. Furthermore it is possible
-to check for ```MINE``` of ```LOCK``` to specify a different visualisation.
+Since the cell value (```complField[yy][xx][1]```) lies between ```0``` and ```8``` this value can be used directly to 
+access a color array in which different colors are specified for each possible value. Furthermore, it is possible
+to check for ```MINE``` or ```LOCK``` to specify a different visualization.
