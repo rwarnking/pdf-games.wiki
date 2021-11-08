@@ -11,20 +11,20 @@ In this application you can see a small [particle system](https://en.wikipedia.o
 particles at random positions.
 
 ## Options
-The particle system can be reset and the type can be selected using the GUI.
+The particle system can be reset and the type of the particles can be selected using the GUI.
 
 ## Implementation details
 
 This section contains details on how the main functionalities were implemented.
 
-### Initialisation
+### Initialization
 
 The main component is the particle array to which a set amount of particles are added.
 A particle consists of a lifestate, a position and a symbolindex (```[DEAD, [0, 0], 0]```).
-The lifestate defines wether the particle is used and should be shown or if it can be recycled.
+The lifestate defines whether the particle is in use and should be drawn or if it can be recycled.
 This attribute can for example be changed when the particle leaves the view screen.
 The position defines where on the screen the particle is rendered (in document coordinates) and the symbolindex 
-defines which symbol is shown, allowing for similar behaviour as in an [texture atlas](https://en.wikipedia.org/wiki/Texture_atlas).
+defines which symbol is shown, allowing for similar behavior as in a [texture atlas](https://en.wikipedia.org/wiki/Texture_atlas).
 
 The symbolindex is used to select one symbol from an array of UTF-8 symbol codes.
 Similar to these:
@@ -42,8 +42,8 @@ These can then be written to the field value:
 field.value = String.fromCharCode(SYMBOLS[0]);
 ```
 
-Besides the particle array inside the javascript each particle needs a ```TextField```-component
-which bounding box can be altered. Similar to this:
+Besides the particle array, inside the javascript each particle needs a ```TextField```-component
+of which the bounding box can be altered. Similar to this:
 
 ```
 \xintFor* #1 in {\xintSeq{0}{\particleCount-1}} \do {%
@@ -51,7 +51,7 @@ which bounding box can be altered. Similar to this:
 }
 ```
 
-To make it invisible after startup the bounding box is changed as soon as possible:
+To make it invisible after startup, the bounding box is changed as soon as possible:
 
 ```
 var field = this.getField("particle" + idx);
@@ -60,20 +60,20 @@ field.rect = [0, 0, 0, 0];
 
 ### Main loop
 
-Every frame all particles need to be iterated. Depending wether they are ```ALIVE``` or ```DEAD``` a particle either needs to be moved 
-or recycled (reuse the particle to emit a new one). What exaclty these function do depends on the implemented and selected particle system.
+Every frame, all particles need to be iterated over. Depending on whether they are ```ALIVE``` or ```DEAD```, a particle either needs to be moved 
+or recycled (reuse the particle to emit a new one). What exactly these functions do depends on the implemented and selected particle system.
 Moving a particle might for example mean moving them from the top of the page to the bottom (snow) or could also mean that they are not moving
 but rather change in size or change their symbol (explosions).
 
-After modification of an particle it is important to check wether it is still alive.
-When a ```DEAD``` particle is found the index can directly be used to save a new emitted particle:
+After modification of a particle, it is important to check whether it is still alive.
+When a ```DEAD``` particle is found, the index can directly be used to save a new emitted particle:
 ```
 particles[idx] = [ALIVE, [pos_x, pos_y], 0];
 ```
 
 ### Drawing
 
-To apply the particle changes to the viewscreen the bounding box of the ```TextField``` needs to be adjusted, this is done as follows:
+To apply the particle changes to the viewscreen, the bounding box of the ```TextField``` needs to be adjusted; this is done as follows:
 
 ```
 var field = this.getField("particle" + idx);
