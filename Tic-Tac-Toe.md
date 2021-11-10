@@ -1,10 +1,8 @@
-# Tic Tac Toe
-
 <p align="center">
-  <img src="docs/images/tictactoe.png" width="47%"/>
+  <img src="https://github.com/rwarnking/pdf-games/blob/main/docs/images/tictactoe.png" width="47%"/>
 </p>
 
-## Game Rules
+# Game Rules
 
 Tic-Tac-Toe is a turn-based multi-player strategy game.
 Each player has a symbol which is used to mark parts of the field.
@@ -12,16 +10,16 @@ The symbol is used to create a connected line of usually three symbols.
 The player who is able to create such a line first wins.
 [more](https://en.wikipedia.org/wiki/Tic-tac-toe)
 
-## Options
+# Options
 The game can be restarted at any point and each field can be clicked on to select it.
 
-## Implementation Details
+# Implementation Details
 
 This section contains details on how the main functionalities were implemented.
 
-### Initialization and Restart
+## Initialization and Restart
 
-A simple 2D array for the field is needed and initialized with ```EMPTY``` (0).
+A simple 2D array for the field is needed and initialized with `EMPTY` (0).
 To improve the visual quality, this implementation uses UTF-8 instead of
 ASCII symbols. This is done by defining an array of hexcodes for selected symbols.
 
@@ -43,20 +41,20 @@ These can then be written to the field value:
 field.value = String.fromCharCode(PLAYER_SYMBOLS[0]);
 ```
 
-### Mark a Slot
+## Mark a Slot
 
-The main functionality is to mark one cell at a given position ```x-y``` for the current player.
+The main functionality is to mark one cell at a given position `x-y` for the current player.
 
-To that end, the ```playerIdx``` is written to the field array at the given position.
+To that end, the `playerIdx` is written to the field array at the given position.
 Afterwards, the field needs to be redrawn, but since only one field changed it is sufficient
-to only update this one cell (```draw(x, y);```).
+to only update this one cell (`draw(x, y);`).
 
 OBACHT: Marking a cell should only take place when the slot is empty and the game is not yet over.
 
-### Drawing
+## Drawing
 
-Using the ```playerIdx``` that is written into the field array allows to directly
-access the ```PLAYER_SYMBOLS``` and write the correct symbol directly into the current cell value.
+Using the `playerIdx` that is written into the field array allows to directly
+access the `PLAYER_SYMBOLS` and write the correct symbol directly into the current cell value.
 
 ```
 function draw(x, y) {
@@ -69,9 +67,9 @@ function draw(x, y) {
 }
 ```
 
-OBACHT: It is also possible to use a ```HIGHLIGHT_COLOR``` to mark the last selected cell.
+OBACHT: It is also possible to use a `HIGHLIGHT_COLOR` to mark the last selected cell.
 
-### Game Over
+## Game Over
 
 The game is over when either the field is completely full or one player was able to connect the 
 specified amount of symbols (3) in a row. 
