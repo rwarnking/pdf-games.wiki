@@ -1,10 +1,8 @@
-# Sudoku
-
 <p align="center">
-  <img src="docs/images/sudoku.png" width="47%"/>
+  <img src="https://github.com/rwarnking/pdf-games/blob/main/docs/images/sudoku.png" width="47%"/>
 </p>
 
-## Game rules
+# Game Rules
 
 Sudoku is a logic-based number-placement puzzle.
 The objective is to fill all empty cells with a digit from 1 to 9,
@@ -15,18 +13,18 @@ while the placements needs to follow these rules:
 
 [more](https://en.wikipedia.org/wiki/Sudoku)
 
-## Options
+# Options
 
 A new sudoku can be generated at any point via the gui using the specified amount of predefined cells.
 Furthermore the solution of the current sudoku can be shown or a hint can be obtained yielding one revealed cell.
 Shown solutions or hints as well as own inputs can be reset using the gui.
 It is also possible to input a user defined sudoku.
 
-## Implementation details
+# Implementation Details
 
 This section contains details on how the main functionalities were implemented.
 
-### Initialization
+## Initialization
 
 This game needs three arrays in the size of the gamefield to save all important data. These arrays are used for:
 - the current state
@@ -42,7 +40,7 @@ this approach was not chosen.
 In the beginning these arrays are initialised with `EMPTY`,
 afterwards the sudoku is generated and overrides these values.
 
-#### Generate Sudoku
+### Generate Sudoku
 
 The algorithm looks like this:
 1. Clear array (needed after restart)
@@ -83,7 +81,7 @@ for (var count = NUMBERS * NUMBERS; count > num_elements; count--) {
 }
 ```
 
-### Solve the sudoku
+## Solve The Sudoku
 
 Solving the sudoku is the most expensive operation of this application,
 since it is necessary to check all possible combinations of inputs until a 
@@ -196,7 +194,7 @@ for (var idx = 0; idx < spaces.length; idx++) {
 }
 ```
 
-### Example
+## Example
 
 This example shows the use of the algorithm on a sudoku after filling the diagonal 3x3 boxes:
 The `x` marks the first occurence of an `hard-reset`, the example is only shown up until that point.
