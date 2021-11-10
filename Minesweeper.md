@@ -1,10 +1,8 @@
-# Minesweeper
-
 <p align="center">
-  <img src="docs/images/minesweeper.png" width="47%"/>
+  <img src="https://github.com/rwarnking/pdf-games/blob/main/docs/images/minesweeper.png" width="47%"/>
 </p>
 
-## Game rules
+# Game Rules
 
 This is a logic-based puzzle game.
 The goal is to reveal as many fields as possible without revealing a mine.
@@ -13,22 +11,22 @@ of how many mines are in its neighbourhood allowing for logical deduction where
 a mine can be.
 [more](https://de.wikipedia.org/wiki/Minesweeper)
 
-## Options
+# Options
 
-The game can be restarted at any point via the gui using the specified mine percentage.
+The game can be restarted at any point via the GUI using the specified mine percentage.
 Furthermore, the selection mode can be toggled allowing for marking cells as potential mines or revealing a cell.
 
-## Implementation details
+# Implementation Details
 
 This section contains details on how the main functionalities were implemented.
 
-### Initialization
+## Initialization
 
 For the field a 2d-array is needed that saves three variables:
-1. Is the field ```HIDDEN``` or ```VISIBLE```
-2. Is the field a ````MINE``` or ```EMPTY````
-3. Is the field ```LOCK```ed
-At the beginning every cell should be ```[HIDDEN, EMPTY, !LOCK]```
+1. Is the field `HIDDEN` or `VISIBLE`
+2. Is the field a `MINE` or `EMPTY`
+3. Is the field `LOCK`ed
+At the beginning every cell should be `[HIDDEN, EMPTY, !LOCK]`
 
 After that, the mines need to be distributed. Consequently, the amount of mines is calculated and looped over.
 For each mine a random position is generated. 
@@ -45,8 +43,8 @@ for (var i = 0; i < mines; i++) {
 ```
 
 Afterwards, every cell of the array needs to be iterated over to calculate the mine count of the cell.
-To that end, the neighbourhood is checked for mines and the counter of the cell (```complField[y][x][1]```) is increased,
-leading to a ```0``` value (```EMPTY```) if there are no mines present or a value ```> 0``` if there are any. 
+To that end, the neighbourhood is checked for mines and the counter of the cell (`complField[y][x][1]`) is increased,
+leading to a `0` value (`EMPTY`) if there are no mines present or a value `> 0` if there are any. 
 
 ```
 % For each field that is not a mine, calc the mine count
@@ -72,14 +70,14 @@ for (var x = 0; x < FIELD_WIDTH; x++) {
 }
 ```
 
-### Reveal field
+## Reveal Field
 
-The player is able to click on a cell to select it; the ```x-y``` position is used to interact with the field.
-Depending on the mode, the cell is either made ```VISIBLE``` or (un)```LOCK```ed.
-If the cell is ```LOCK```ed, interactions other than un```LOCK```ing it are not possible.
-When the revealed cell is a ```MINE``` the game is over and can only be restarted.
-Otherwise the cell is revealed. If the value of this cell is ```EMPTY``` there are no mines nearby, therefore
-the neighbourhood must be recursivly revealed untill there are no further ```EMPTY``` cells in the neighborhood.
+The player is able to click on a cell to select it; the `x-y` position is used to interact with the field.
+Depending on the mode, the cell is either made `VISIBLE` or (un)`LOCK`ed.
+If the cell is `LOCK`ed, interactions other than un`LOCK`ing it are not possible.
+When the revealed cell is a `MINE` the game is over and can only be restarted.
+Otherwise the cell is revealed. If the value of this cell is `EMPTY` there are no mines nearby, therefore
+the neighbourhood must be recursivly revealed untill there are no further `EMPTY` cells in the neighborhood.
 This can be done using a stack.
 
 ```
@@ -110,14 +108,14 @@ while (stack.length > 0) {
 }
 ```
 
-### Win condition
+## Win Condition
 
 Every time a cell is revealed a counter needs to be increased. This counter allows to check how many
 cells are already visible. When all cells that are not mines are visible, the game is won. Therefore
-the counter is compared to ```#totalcells - #mines```.
+the counter is compared to `#totalcells - #mines`.
 
-### Drawing
+## Drawing
 
-Since the cell value (```complField[yy][xx][1]```) lies between ```0``` and ```8``` this value can be used directly to 
+Since the cell value (`complField[yy][xx][1]`) lies between `0` and `8` this value can be used directly to 
 access a color array in which different colors are specified for each possible value. Furthermore, it is possible
-to check for ```MINE``` or ```LOCK``` to specify a different visualization.
+to check for `MINE` or `LOCK` to specify a different visualization.
