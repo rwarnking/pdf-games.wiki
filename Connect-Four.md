@@ -1,31 +1,29 @@
-# Connect Four
-
 <p align="center">
-  <img src="docs/images/connect_four.png" width="47%"/>
+  <img src="https://github.com/rwarnking/pdf-games/blob/main/docs/images/connect_four.png" width="47%"/>
 </p>
 
-## Game rules
+# Game Rules
 
-Each player selects a column via the gui where a stone should be placed. Every stone has the corresponding player color to indicate to whom
+Each player selects a column via the GUI where a stone should be placed. Every stone has the corresponding player color to indicate to whom
 it belongs. The goal is to align a set amount of stones (usually 4) in a connected line. The player who achieves this first wins.
 Therefore, it is not only important to align your own stones in a line, but also to disturb potential lines of other players.
 [more](https://en.wikipedia.org/wiki/Connect_Four)
 
-## Options
+# Options
 The game can be restated at any point. Other than that, the player can select the column they want to add a stone to.
 
-## Implementation details
+# Implementation Details
 
 This section contains details on how the main functionalities were implemented.
 
-### Initialization
+## Initialization
 
 To save the current state of the field an array of ```width * height``` is needed in which the current player index is saved.
 In the beginning each index is 0 since no one has placed a stone yet. When a slot is selected, the corresponding field in the array is set 
 to the player index, which also allows indexing an array for player colors directly (```colors[field[x][y] - 1]```).
 
-### Row selection
-The column (x) to which a stone should be added is selected by the gui, but the row (y) needs to be calculated, since the player is neither allowed nor able to choose it themself. This is done by iterating from the top of the column downwards until a taken slot is found or the bottom is reached.
+## Row Selection
+The column (x) to which a stone should be added is selected by the GUI, but the row (y) needs to be calculated, since the player is neither allowed nor able to choose it themself. This is done by iterating from the top of the column downwards until a taken slot is found or the bottom is reached.
 This is possible since stones can't be removed and therefore the space above the top stone is the sought row position.
 
 ```
@@ -40,7 +38,7 @@ function getYFromX(x) {
 }
 ```
 
-### Win condition
+## Win Condition
 
 Many games have a condition that concludes the game and possibly lets someone win.
 In this example, a player needs to have four stone in a connected line.
