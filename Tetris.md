@@ -1,10 +1,8 @@
-# Tetris
-
 <p align="center">
-  <img src="docs/images/tetris.png" width="47%"/>
+  <img src="https://github.com/rwarnking/pdf-games/blob/main/docs/images/tetris.png" width="47%"/>
 </p>
 
-## Game rules
+# Game Rules
 
 Tetris is a puzzle game where you get stones of a specific shape.
 These must be placed in such a manner that they build a complete line.
@@ -13,9 +11,9 @@ With increasing amount of removed lines the gamespeed will increase.
 When the top of the field is reached the game is over.
 [more](https://en.wikipedia.org/wiki/Tetris)
 
-## Options
+# Options
 
-The game can be restated at any point via the gui.
+The game can be restated at any point via the GUI.
 Furthermore there are buttons to move the current stone:
 - left
 - right
@@ -32,18 +30,18 @@ Moving the stone is also possible by keyboard input pressing the keys:
 - e
 - space
 
-## Implementation details
+# Implementation Details
 
 This section contains details on how the main functionalities were implemented.
 
-### Initialisation
+## Initialization
 
-To save the field a simple 2D array is sufficient. It is initialised as ```EMPTY``` (0).
+To save the field a simple 2D array is sufficient. It is initialized as `EMPTY` (0).
 All possible shapes of the stones are saved in an array, these shapes in itself 
 are also arrays that contain all positions which they whould occupy after spawning,
-using the ```FIELD_WIDTH``` as paramenter for the ```x``` dimension.
+using the `FIELD_WIDTH` as paramenter for the `x` dimension.
 
-Example for the ```T``` shape:
+Example for the `T` shape:
 ```
 new Array(
     new Array(HALF_FIELD_WIDTH - 1, 0),
@@ -54,7 +52,7 @@ new Array(
 ```
 
 When a stone is spawned the corresponding shape array is copied, so it can be modified.
-This is needed to allow for position changed for example when the ```y``` position should change.
+This is needed to allow for position changed for example when the `y` position should change.
 
 ```
 % Random shape
@@ -78,7 +76,7 @@ for (var pice = 0; pice < stone.length; pice++) {
 
 OBACHT: This implementation also allows for easy removal of the current stone.
 
-### Animation
+## Animation
 
 Since this game is a realtime game with constantly moving parts and continuos input 
 an animation is needed. This means that all x milliseconds the application need to
@@ -95,7 +93,7 @@ OBACHT: The interval can be cancelled via the run variable, but since
 the game does restart after a loss and in generell does not pause the 
 loop needs to continue infinitely.
 
-### Main loop
+## Main Loop
 
 The main loop has to update the whole game and check what actions need to be taken.
 First the game needs to check for input, afterwards the field is updated keeping the input in mind. 
@@ -125,7 +123,7 @@ if (!shouldEmitStone) {
 }
 ```
 
-### Update field
+## Update Field
 
 This functions updates the field, which leads to the following tasks:
 - test if current stone reached bottom
@@ -134,7 +132,7 @@ This functions updates the field, which leads to the following tasks:
   - if true: emit new stone at next loop
   - else: move stone down
 
-### Stone movement
+## Stone Movement
 
 The movement of the stones is simple, if there is space to move the stone in the requested direction
 move the position, otherwise ignore the input. This means a collision detection is needed.
@@ -166,10 +164,10 @@ function collidesOrOOB(x, y) {
 }
 ```
 
-### Removing lines
+## Removing Lines
 
 To remove full lines it is needed to check the complete field for these,
-but as soon as one cell is found that is ```EMPTY``` the next line can be processed.
+but as soon as one cell is found that is `EMPTY` the next line can be processed.
 If the last cell of a line is reached the line needs to be deleted and 
 all lines above need to be shifted.
 
@@ -202,17 +200,17 @@ for (var y = FIELD_HEIGHT - 1; y >= 0; y--) {
 }
 ```
 
-### Keyboard input
+## Keyboard Input
 
 Since there are no dedicated functions like eventlistener for keypresses that are useable in
 this type of javascript a works around is needed to implement similar behaviour.
 
-The idea is to use multiple ```TextFields```. These allow the user to input custom text 
-which can be accessed by ```this.getField("name").value;```
+The idea is to use multiple `TextFields`. These allow the user to input custom text 
+which can be accessed by `this.getField("name").value;`
 Unfortunately the input to these elements is only registered after the focus of the element 
 is lost, before that the value can not be accessed. Therefore the program
-needs to shift the focus every update to an other element by using ```this.getField("name").setFocus();```.
-To guarantee that no inputs are lost the second element is also an ```TextField``` allowing to
+needs to shift the focus every update to an other element by using `this.getField("name").setFocus();`.
+To guarantee that no inputs are lost the second element is also an `TextField` allowing to
 switch the element from which the input is read.
 
 Since the input can be a multicharacter string a loop is needed to process each character on its own:
@@ -224,5 +222,5 @@ for (var i = 0; i < movementString.length; i++) {
 }
 ```
 
-OBACHT: After processing an input the ```TextField value``` should be reset to empty such that the 
+OBACHT: After processing an input the `TextField value` should be reset to empty such that the 
 input is only read once.
