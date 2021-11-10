@@ -1,10 +1,8 @@
-# Memory
-
 <p align="center">
-  <img src="docs/images/memory.png" width="47%"/>
+  <img src="https://github.com/rwarnking/pdf-games/blob/main/docs/images/memory.png" width="47%"/>
 </p>
 
-## Game rules
+# Game Rules
 
 In this game multiple players compete to find the most pairs of matching cards.
 Each pair consists of two cards with the same symbol.
@@ -14,14 +12,14 @@ In that case the revealing player gets another turn.
 The game ends when all pairs were found.
 [more](https://en.wikipedia.org/wiki/Concentration_(card_game))
 
-## Options
+# Options
 The game can be restarted at any point and each field can be clicked on to select it. Other than that, the points of each player are shown.
 
-## Implementation details
+# Implementation Details
 
 This section contains details on how the main functionalities were implemented.
 
-### Initialisation and restart
+## Initialisation And Restart
 
 A simple 2D array for the field is needed.
 To improve the visual quality, this implementation uses UTF-8 instead of
@@ -80,9 +78,9 @@ for (var row = 0; row < FIELD_HEIGHT; row++) {
 }
 ```
 
-### Reveal a slot
+## Reveal A Slot
 
-This functionality represents the revelation of one slot at a given position ```x-y```.
+This functionality represents the revelation of one slot at a given position `x-y`,
 
 The implementation needs to save the current state. These states can be:
 1. Currently no card/slot selected
@@ -94,7 +92,7 @@ If no card was selected, nothing should happen besides saving the current positi
 ```
 lastField = [x, y];
 ```
-If one cards is already selected and the current one is different (```lastField[0] != x || lastField[1] != y```) save both positions:
+If one cards is already selected and the current one is different (`lastField[0] != x || lastField[1] != y`) save both positions:
 ```
 beforeLastField = lastField;
 lastField = [x, y];
