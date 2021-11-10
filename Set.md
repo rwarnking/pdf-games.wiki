@@ -1,10 +1,8 @@
-# Set
-
 <p align="center">
-  <img src="docs/images/set.png" width="47%"/>
+  <img src="https://github.com/rwarnking/pdf-games/blob/main/docs/images/set.png" width="47%"/>
 </p>
 
-## Game rules
+# Game Rules
 
 In this game you are shown a selection from 81 cards with symbols on them.
 It is your job to find a so called set, containing three cards, where each attribute
@@ -13,18 +11,18 @@ the field and the empty spaces are refilled on request.
 The game is over when no further sets are available in the remaining cards. The player with the most sets wins.
 [more](https://en.wikipedia.org/wiki/Set_(card_game))
 
-## Options
+# Options
 The GUI has the following options:
 - restart: Restarts the game
 - select player: Select the player that claims to have found a set
-- hint: Reveal the index (```x-y```) of one card which is part of a set
+- hint: Reveal the index (`x-y`) of one card which is part of a set
 - refill: Refills removed card slots or the complete field if none are missing
 
-## Implementation details
+# Implementation Details
 
 This section contains details on how the main functionalities were implemented.
 
-### Initialization, Restart and Refill
+## Initialization, Restart and Refill
 
 The first step is to create a list of all cards in the game.
 There are four attributes for each card, each of which has three possible options.
@@ -46,9 +44,9 @@ for (var s = 0; s < SYMBOLS.length; s++) {
 }
 ```
 
-Afterwards, for each of the shown cards an index is randomly chosen from ```unusedCards```.
+Afterwards, for each of the shown cards an index is randomly chosen from `unusedCards`.
 This index is used to selected the card value and the card is removed subsequently.
-OBACHT: The ```cardList``` is not changed.
+OBACHT: The `cardList` is not changed.
 
 ```
 % Get random element from the cardList and remove the card afterwards
@@ -57,13 +55,13 @@ zArr.push(unusedCards[rnd]);
 unusedCards.splice(rnd, 1);
 ```
 
-When restarting the game, only the ```unusedCards``` list is reset by readding all indices, 
-the ```cardList``` is just reused.
+When restarting the game, only the `unusedCards` list is reset by readding all indices, 
+the `cardList` is just reused.
 
-The refill function uses the current ```unusedCards``` list to select further cards but only
+The refill function uses the current `unusedCards` list to select further cards but only
 from the set of cards that were not already chosen once.
 
-### Select card
+## Select Card
 
 There are two senarios that need to be differentiated:
 - Less than 3 cards are selected
@@ -86,7 +84,7 @@ if (isSet(lastSelections)) {
 }
 ```
 
-### Do cards form a set
+## Do Cards Form A Set
 
 This test should check whether the three selected cards form a valid set.
 Therefore, the indices of all three cards need to be accessed.
@@ -117,7 +115,7 @@ Concatenating all attribute conditions results in one operation that specifies i
 (numEqual || numUnequal)
 ```
 
-### Hint
+## Hint
 
 To display a hint, it is necessary to know if there is a set in the given cards and if so which cards are in it.
 Therefore, all combinations of three cards given the 4x4 cards on the field need to be tested. 
@@ -144,7 +142,7 @@ for (var e1 = 0; e1 < cardCount - 2; e1++) {
 }
 ```
 
-### Game over condition
+## Game Over Condition
 
 The game over check is very similar to the [Hint](https://github.com/rwarnking/pdf-games/wiki/Set#Hint) condition,
 since it also needs to check whether a set is available. But instead of just checking the cards on the table,
@@ -155,7 +153,7 @@ Since it would be impractical to replace cards on the field with unchosen cards 
 the size of the field is temporarily increased to allow for the missing cards to be added to the field.
 Afterwards the same algorithm as for the [Hint](https://github.com/rwarnking/pdf-games/wiki/Set#Hint) can be used.
 
-OBACHT: The added rows need to be removed after the check and the ```unusedCards``` list must not be altered.
+OBACHT: The added rows need to be removed after the check and the `unusedCards` list must not be altered.
 
 To improve the computational complexety a hard condition is added, in which no test to find a set needs to be performed,
 since it is impossible for a remaining card count greater than 20 to not contain a set. [details](https://en.wikipedia.org/wiki/Set_(card_game)#Basic_combinatorics_of_Set)
