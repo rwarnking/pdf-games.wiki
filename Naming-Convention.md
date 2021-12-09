@@ -1,7 +1,7 @@
 This is a collection of naming rules.
 
 # Representation
-- For board games the internal representation of the field should be called `board`.
+- For board games the internal representation of the field should be called `board` or `canvas`.
 - A single `TextField` which is part of the `board` should be called `cell`.
 - The value of a `cell` should be called `piece` (`const PIECE = ...`).
 
