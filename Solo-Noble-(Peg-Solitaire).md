@@ -3,7 +3,7 @@
 </p>
 
 # Game Rules
-Peg solitaire (also called solo noble) is a single player game,
+Solo noble (also called Peg solitaire) is a single player game,
 in which the goal is to remove all but one marbles from the field.
 The final marble shall be placed on the cell, that is empty at game start.
 A marble can only be moved by jumping over another marble and onto an empty cell.
