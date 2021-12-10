@@ -1,5 +1,3 @@
-
-
 # Table of Contents
 1. [Latex](#Latex)
     1. [Elements and Attributes](#Elements-and-Attributes)
@@ -337,7 +335,8 @@ var difference = endTime - startTime;
 This is the complete list of attributes that are available for the different fields.
 A more detailed description can be found
 [here (JS)](https://github.com/rwarnking/pdf-games/blob/main/docs/js_api_reference.pdf) and
-[here (Latex, Chapter 7)](https://ctan.ebinger.cc/tex-archive/macros/latex/contrib/hyperref/doc/hyperref-doc.pdf)
+[here (Latex, Chapter 7)](https://ctan.ebinger.cc/tex-archive/macros/latex/contrib/hyperref/doc/hyperref-doc.pdf) and
+[here (PDF documentation Chapter 12.7 Page 439)](https://www.adobe.com/content/dam/acom/en/devnet/pdf/pdfs/PDF32000_2008.pdf#page=447&zoom=auto,-215,265)
 
 OBACHT: The attribute name/value in latex might differ from the name/value in JS.
 Also, multiple attributes are only available in one of the two.
@@ -558,13 +557,13 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">border.s/S (solid), .d/D (dashed), .b/B (beveled),
+    <td colspan="6">border.s/S (solid), .d/D (dashed), .b/B (beveled),
     <br> .i/I (inset), .u/U (underline)</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">Determines field border style.</td>
+    <td colspan="6">Determines field border style.</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -580,12 +579,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">true, false</td>
+    <td colspan="6">true, false</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">
+    <td colspan="6">
     Delays the redrawing of a field's appearance.
     Useful especially when changing multiple attributes in a row.
     </td>
@@ -604,12 +603,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">display.visible, .hidden, .noPrint , .noView</td>
+    <td colspan="6">display.visible, .hidden, .noPrint , .noView</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">
+    <td colspan="6">
     Controls whether the field is visible in view and print. Does not influence the label text.
     </td>
   </tr>
@@ -627,7 +626,7 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">
+    <td colspan="6">
     Returns information of the current document. <br>
     Since an object is returned, the keys can be accessed using: var keys = Object.keys(f.doc); <br>
     The values can than be iterated:
@@ -648,14 +647,14 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">color.black, .white, .transparent, ..., <br>
+    <td colspan="6">color.black, .white, .transparent, ..., <br>
     [ "RGB", 1, 0, 0 ], [ "CMYK", 1, 0, 0, 0 ] or [ "G", 0.25 ] <br>
     in latex use RGB triple in the range 0..1 e.g. = 0 0 1.0, "...color=" for transparency</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">Fills the background of this field. <br>
+    <td colspan="6">Fills the background of this field. <br>
     OBACHT: Does not fill labeltext background and does not work on buttons when using latex.</td>
   </tr>
     <!----------------------------------------------------->
@@ -672,12 +671,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">true, false</td>
+    <td colspan="6">true, false</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">Hides a field if set to true. Does not influence the label text.</td>
+    <td colspan="6">Hides a field if set to true. Does not influence the label text.</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -693,12 +692,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">0 (none), 1 (thin default), 2 (medium), 3 (thick)</td>
+    <td colspan="6">0 (none), 1 (thin default), 2 (medium), 3 (thick)</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">Specifies the field border thickness.</td>
+    <td colspan="6">Specifies the field border thickness.</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -714,7 +713,7 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">Sets the name of the selected field in Latex and returns it in JS.</td>
+    <td colspan="6">Sets the name of the selected field in Latex and returns it in JS.</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -730,7 +729,7 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">
+    <td colspan="6">
     Returns the page the element is on.
     If it spans multiple pages, an array is returned.
     </td>
@@ -749,12 +748,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">true, false</td>
+    <td colspan="6">true, false</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">Specifies if the field should be shown in the printed version.</td>
+    <td colspan="6">Specifies if the field should be shown in the printed version.</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -770,12 +769,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">true, false</td>
+    <td colspan="6">true, false</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">If true, the field value can not be changed.</td>
+    <td colspan="6">If true, the field value can not be changed.</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -791,14 +790,14 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">
+    <td colspan="6">
     [ upper-left x, upper-left y, lower-right x, lower-right y ] <br>
     max height: 842, max width: 596</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">
+    <td colspan="6">
     Changes the box of the field. Allowing for positioning and size changes. <br>
     OBACHT: Moves only the value field but not the label,
     this means that the button box can be moved but not its text. <br>
@@ -819,14 +818,14 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">color.black, .white, .transparent, ..., <br>
+    <td colspan="6">color.black, .white, .transparent, ..., <br>
     [ "RGB", 1, 0, 0 ], [ "CMYK", 1, 0, 0, 0 ] or [ "G", 0.25 ] <br>
     in latex use RGB triple in the range 0..1 e.g. = 0 0 1.0, "...color=" for transparency</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">Colors the stroke of this field.</td>
+    <td colspan="6">Colors the stroke of this field.</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -842,12 +841,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">String</td>
+    <td colspan="6">String</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">Used as the name when submitting.</td>
+    <td colspan="6">Used as the name when submitting.</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -863,7 +862,7 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">Returns the field type as a string.</td>
+    <td colspan="6">Returns the field type as a string.</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -879,12 +878,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">String</td>
+    <td colspan="6">String</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">A short description of the field. Can be used for tooltips.</td>
+    <td colspan="6">A short description of the field. Can be used for tooltips.</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -900,12 +899,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">"left"/0, "center"/1, "right"/2</td>
+    <td colspan="6">"left"/0, "center"/1, "right"/2</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">
+    <td colspan="6">
     Controls text alignment in the input field. <br>
     OBACHT: Alignment of ChoiceMenu can only be changed in Latex.
     </td>
@@ -924,12 +923,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">Integer</td>
+    <td colspan="6">Integer</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">
+    <td colspan="6">
     Changes the order in which the fields are evaluated. <br>
     After adding a field, it is added to the calculation order array.
     With this attribute the order can be changed.</td>
@@ -948,12 +947,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">Integer</td>
+    <td colspan="6">Integer</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">Limits the number of characters that can be input into a field.</td>
+    <td colspan="6">Limits the number of characters that can be input into a field.</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -969,12 +968,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">true, false</td>
+    <td colspan="6">true, false</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">
+    <td colspan="6">
     For each character of the textfield value a box is shown.
     These are evenly spaced across the input area. <br>
     OBACHT: charLimit or maxlen needs to be set.
@@ -994,12 +993,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">true, false</td>
+    <td colspan="6">true, false</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">Limits the shown input text to the box size.</td>
+    <td colspan="6">Limits the shown input text to the box size.</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -1015,12 +1014,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">true, false</td>
+    <td colspan="6">true, false</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">Enables or disables spellcheck.</td>
+    <td colspan="6">Enables or disables spellcheck.</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -1036,12 +1035,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">true, false</td>
+    <td colspan="6">true, false</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">
+    <td colspan="6">
     Indicates that the field value is a path to a file, which should be submitted with the form.
     </td>
   </tr>
@@ -1059,12 +1058,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">true, false</td>
+    <td colspan="6">true, false</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">Controls text wrapped within the field.</td>
+    <td colspan="6">Controls text wrapped within the field.</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -1080,12 +1079,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">true, false</td>
+    <td colspan="6">true, false</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">
+    <td colspan="6">
     When set to true, the field shows asterisks instead of the input characters.
     </td>
   </tr>
@@ -1103,12 +1102,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">true, false</td>
+    <td colspan="6">true, false</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">When the user submits, the field needs to be non-zero.</td>
+    <td colspan="6">When the user submits, the field needs to be non-zero.</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -1124,12 +1123,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">0, 90, 180, 270</td>
+    <td colspan="6">0, 90, 180, 270</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">
+    <td colspan="6">
     Rotate the field value text by the specified angle.
     Does not impact label or the box container.
     </td>
@@ -1148,14 +1147,14 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">color.black, .white, .transparent, ..., <br>
+    <td colspan="6">color.black, .white, .transparent, ..., <br>
     [ "RGB", 1, 0, 0 ], [ "CMYK", 1, 0, 0, 0 ] or [ "G", 0.25 ] <br>
     in latex use RGB triple in the range 0..1 e.g. = 0 0 1.0, "...color=" for transparency</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">Colors the value text of this field (but not the label).</td>
+    <td colspan="6">Colors the value text of this field (but not the label).</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -1171,7 +1170,7 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">
+    <td colspan="6">
     font.Times, .TimesB, TimesI, TimesBI, .Helv (def), .HelvB, .HelvI, .HelvBI,
     .Cour, .CourB, .CourI, .CourBI, .Symbol, .ZapfD
     </td>
@@ -1179,7 +1178,7 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">Change the font of the selected field.</td>
+    <td colspan="6">Change the font of the selected field.</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -1195,12 +1194,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">Number from 0 to 32767</td>
+    <td colspan="6">Number from 0 to 32767</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">Specifies the value text size in points (use pt in latex).</td>
+    <td colspan="6">Specifies the value text size in points (use pt in latex).</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -1216,12 +1215,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">Date, Number or String</td>
+    <td colspan="6">Date, Number or String</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">Get or set the value of the field input.</td>
+    <td colspan="6">Get or set the value of the field input.</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -1237,7 +1236,7 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">Returns the value of a field as a JavaScript string.</td>
+    <td colspan="6">Returns the value of a field as a JavaScript string.</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -1253,12 +1252,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">Integer</td>
+    <td colspan="6">Integer</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">... TODO</td>
+    <td colspan="6">... TODO</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -1274,12 +1273,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">Integer</td>
+    <td colspan="6">Integer</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">... TODO</td>
+    <td colspan="6">... TODO</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -1295,12 +1294,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">true, false</td>
+    <td colspan="6">true, false</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">... TODO</td>
+    <td colspan="6">... TODO</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -1316,14 +1315,14 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">
+    <td colspan="6">
     position.textOnly, .iconOnly, .iconTextV, textIconV, .iconTextH, .textIconH, .overlay
     </td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">... TODO</td>
+    <td colspan="6">... TODO</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -1339,12 +1338,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">scaleHow.proportional, scaleHow.anamorphic</td>
+    <td colspan="6">scaleHow.proportional, scaleHow.anamorphic</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">... TODO</td>
+    <td colspan="6">... TODO</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -1360,12 +1359,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">scaleWhen.always, .never, .tooBig, .tooSmall</td>
+    <td colspan="6">scaleWhen.always, .never, .tooBig, .tooSmall</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">... TODO</td>
+    <td colspan="6">... TODO</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -1381,12 +1380,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">highlight.n (none), .i (invert), .p (push), .o (outline)</td>
+    <td colspan="6">highlight.n (none), .i (invert), .p (push), .o (outline)</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">Defines highlight reaction when clicked on.</td>
+    <td colspan="6">Defines highlight reaction when clicked on.</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -1402,12 +1401,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">true, false</td>
+    <td colspan="6">true, false</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">Controls whether the focus is removed after a selection was made.</td>
+    <td colspan="6">Controls whether the focus is removed after a selection was made.</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -1423,12 +1422,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">Integer/Array</td>
+    <td colspan="6">Integer/Array</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">Get or set the currently selected indices of this field.</td>
+    <td colspan="6">Get or set the currently selected indices of this field.</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -1444,7 +1443,7 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">Span object (alignment, textFont, textColor, textSize)<br>
+    <td colspan="6">Span object (alignment, textFont, textColor, textSize)<br>
     var style = new Object(); <br>
     style.textColor = color.red;<br>
     this.getField("name").defaultStyle = style;<br>
@@ -1453,7 +1452,7 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">
+    <td colspan="6">
     Collection of attributes that define the appearance of the selected field. <br>
     OBACHT: Field needs to have richText enabled.
     </td>
@@ -1472,17 +1471,17 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">String</td>
+    <td colspan="6">String</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">Sets the value of the field to this at startup and after reset.</td>
+    <td colspan="6">Sets the value of the field to this at startup and after reset.</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
     <td>editable</td>
-    <td>-</td>
+    <td>edit</td>
     <td> </td>
     <td> </td>
     <td>x</td>
@@ -1493,12 +1492,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">true, false</td>
+    <td colspan="6">true, false</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">Enables writeable combobox, allows to write your own selection.</td>
+    <td colspan="6">Enables writeable combobox, allows to write your own selection.</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -1514,12 +1513,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">Array of strings</td>
+    <td colspan="6">Array of strings</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">
+    <td colspan="6">
     Define the textvalues of the possible selections. Can be used after .addField(...)
     </td>
   </tr>
@@ -1537,12 +1536,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">true, false</td>
+    <td colspan="6">true, false</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">
+    <td colspan="6">
     Allows multiple selections if true.<br>
     OBACHT: Only works with \ChoiceMenu[popdown, ...]{}{}
     </td>
@@ -1561,7 +1560,7 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">Get the number of items in the list.</td>
+    <td colspan="6">Get the number of items in the list.</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -1577,12 +1576,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">true, false</td>
+    <td colspan="6">true, false</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">If true: check and uncheck radio buttons with identical name. TODO</td>
+    <td colspan="6">If true: check and uncheck radio buttons with identical name. TODO</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -1598,12 +1597,12 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">true, false</td>
+    <td colspan="6">true, false</td>
   </tr>
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">Enables rich text format.</td>
+    <td colspan="6">Enables rich text format.</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
@@ -1619,7 +1618,7 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5"> Array of span objects <br>
+    <td colspan="6"> Array of span objects <br>
     var spans = new Array();<br>
     spans[0] = new Object();<br>
     spans[0].text = "o";<br>
@@ -1629,7 +1628,7 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">
+    <td colspan="6">
     Assign a richText value to the text field.
     This allows e.g. for individually colored characters.
     </td>
@@ -1637,7 +1636,10 @@ In Latex, they can just be added like every other attribute:
   <!----------------------------------------------------->
   <tr>
     <td>style</td>
-    <td>checkboxsymbol/radiosymbol</td>
+    <td>
+    checkboxsymbol/
+    radiosymbol
+    </td>
     <td> </td>
     <td> </td>
     <td>x</td>
@@ -1648,7 +1650,7 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Values:</td>
-    <td colspan="5">
+    <td colspan="6">
     style.ch/\ding{52} ("check"), .cr/\ding{54} ("cross"), .di ("diamond"), <br>
     .ci ("circle"), .st ("star"), .sq ("square") <br>
     Checkbox symbols in Latex: ZapfDingbats, use \ding{number} from pifont package.
@@ -1657,7 +1659,7 @@ In Latex, they can just be added like every other attribute:
   <tr class="noBorder">
     <td></td>
     <td>Description:</td>
-    <td colspan="5">Define glyph style of the selected element.</td>
+    <td colspan="6">Define glyph style of the selected element.</td>
   </tr>
 </table>
 
