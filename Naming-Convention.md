@@ -27,6 +27,18 @@ This is a collection of naming rules.
 - Constant symbol arrays should be called `..._SYMBOLS = []`.
 - Constant color arrays should be called `..._COLORS = []`.
 
+# `TextField`
+
+## Order of Entrys
+
+- name
+- width
+- height
+- bordercolor, backgroundcolor, textcolor
+- align
+- misc
+- hidden, readonly
+
 # GUI
 - GUI elements should be called `field`.
 
