@@ -96,6 +96,15 @@ In my projects, for loops were used to generate a lot of elements (for example, 
 }
 ```
 
+OBACHT: In combination with `\newline` the alignment might be wrong, prefer using `\\`
+or use `flushright` if needed.
+
+```
+\begin{flushright}
+  ...
+\end{flushright}
+```
+
 Alternatively, you can arrange them using a tabular environment with removed
 whitespaces and dividers:
 
@@ -127,14 +136,6 @@ For nicer looking buttons each element can be surrounded with a box:
 OBACHT1: In combination with `\PushButton`s, the attribute `borderwidth=0` might be useful for alignment.
 OBACHT2: To get all boxes to have the same size `\strut` should be added to the label or text.
 
-This might lead to problems regarding centering, try using `\centering` or in difficult cases:
-
-```
-\begin{flushright}
-  ...
-\end{flushright}
-```
-
 ## Resizing
 
 When you want to alter the amount of elements dynamically at compile time without changing a lot
@@ -142,19 +143,21 @@ of code, you can calculate the width and height of elements similar to this:
 
 ```
 \usepackage[nomessages]{fp}
+% Dynamically adjust the cell width and height to the number of cells
 % Calculate the max width and height of a block
-\FPeval{\resultW}{(\fieldWidth * 4 + 3)}
-\def\blocksizeW{\dimexpr (\linewidth-\resultW pt)/\fieldWidth \relax}
+\FPeval{\resultW}{(\boardWidth * 3 - 2)} % chktex 8
+\def\blocksizeW{\dimexpr (\linewidth-\resultW pt)/\boardWidth \relax}
 
-\FPeval{\resultH}{(\fieldHeight * 4 + 3)}
-\def\blocksizeH{\dimexpr (500 pt -\resultH pt)/\fieldHeight \relax}
+\FPeval{\resultH}{(\boardHeight * 3 + 3)}
+\def\blocksizeH{\dimexpr (500 pt -\resultH pt)/\boardHeight \relax}
 ```
 
 If you need the smaller value of both you can use a simple `if-else`:
 
 ```
-% Define the blocksize via the smaller amount
-\ifnum\blocksizeW<\blocksizeH
+% Define the cellsize via the smaller amount
+% Must be done inside the correct environment so the \linewidth has the correct value
+\ifdim\blocksizeW<\blocksizeH
     \def\blocksize{\blocksizeW}
 \else
     \def\blocksize{\blocksizeH}
@@ -269,24 +272,24 @@ starting at page 85.
 
 Some useful attributes are:
 
-- app.focusRect: Enables or disables the dotted line rect when buttons are focused
-- app.fs: An object for controlling the fullscreen settings
-- app.language: The language can be changed here
-- app.media: Object for controlling a multimedia player, see doc for more information
-- app.monitors: Get an array for the monitor information
-- app.platform: Get the currently running OS
-- app.runtimeHighlight/.runtimeHighlightColor
-- app.toolbar: hide the toolbar
+- `app.focusRect`: Enables or disables the dotted line rect when buttons are focused
+- `app.fs`: An object for controlling the fullscreen settings
+- `app.language`: The language can be changed here
+- `app.media`: Object for controlling a multimedia player, see doc for more information
+- `app.monitors`: Get an array for the monitor information
+- `app.platform`: Get the currently running OS
+- `app.runtimeHighlight/.runtimeHighlightColor`
+- `app.toolbar`: hide the toolbar
 
 Some useful functions are:
 
-- app.set/clearInterval
-- app.set/clearTimeOut
-- app.beep(0-4): plays a short sound
-- app.execDialog(...)
-- app.launchURL(urlstring):
-- app.mailGetAddr/.mailMsg
-- app.response(question, title(o), default(o), password(o), label(o))
+- `app.set/clearInterval`
+- `app.set/clearTimeOut`
+- `app.beep(0-4)`: plays a short sound
+- `app.execDialog(...)`
+- `app.launchURL(urlstring)`
+- `app.mailGetAddr/.mailMsg`
+- `app.response(question, title(o), default(o), password(o), label(o))`
     - Opens a textbox where the user can input the answer to the question
 
 
@@ -802,7 +805,8 @@ In Latex, they can just be added like every other attribute:
     OBACHT: Moves only the value field but not the label,
     this means that the button box can be moved but not its text. <br>
     In Latex, it is only possible to specify the width and height of the field.
-    (Height does not work on buttons.)</td>
+    (Height does not work on buttons and is dependend on the fontsize, resulting in 
+    max(height, fontsize))</td>
   </tr>
   <!----------------------------------------------------->
   <tr>
