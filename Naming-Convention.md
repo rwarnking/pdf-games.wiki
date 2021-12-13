@@ -48,3 +48,4 @@ This is a collection of naming rules.
 - Prefer `app.focusRect = false;` + `backgroundcolor=` above `.highlight = "none";`
 - Add `bordercolor=, backgroundcolor=, borderwidth=0` to all buttons
 - Use LaTeX `readonly` instead of `readonly=true`
+- `JSDateiname`: all small caps
