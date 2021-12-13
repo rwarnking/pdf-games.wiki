@@ -42,5 +42,8 @@ This is a collection of naming rules.
 # GUI
 - GUI elements should be called `field`.
 
-
-
+# Style
+- Prefer LaTeX `align = 1` above JavaScript `.alignment = "center";`
+- Prefer `app.focusRect = false;` + `backgroundcolor=` above `.highlight = "none";`
+- Add `borderwidth=0` to all buttons
+- Use LaTeX `readonly` instead of `readonly=true`
