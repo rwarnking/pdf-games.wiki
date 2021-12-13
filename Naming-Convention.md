@@ -34,10 +34,11 @@ This is a collection of naming rules.
 - name
 - width
 - height
-- bordercolor, backgroundcolor, textcolor
+- bordercolor, backgroundcolor, textcolor, borderwidth
 - align
 - misc
-- hidden, readonly
+- readonly
+- hidden
 
 # GUI
 - GUI elements should be called `field`.
