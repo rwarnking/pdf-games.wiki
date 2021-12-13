@@ -3,7 +3,7 @@ This is a collection of naming rules.
 # Representation
 - For board games the internal representation of the field should be called `board` or `canvas`.
 - A single `TextField` which is part of the `board` should be called `cell`.
-- The value of a `cell` should be called `piece` (`const PIECE = ...`).
+- The value of a `cell` should be called `piece` (`const PIECE = ...`) or sometimes `stone`.
 
 # Coordinates
 - A `cell` on the `board` should be identified by using [matrix coordinates](https://en.wikipedia.org/wiki/Matrix_(mathematics)): 
