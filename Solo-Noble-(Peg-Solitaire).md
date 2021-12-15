@@ -332,7 +332,7 @@ for (var y = 0; y < charRep.length; y++) {
 Alternatively the user can also input comma separated pairs of array indices (m1:n1-m2:n2):
 
 ```
-1:3-3:3, 2:5-2:3, 2:2-2:4
+2:4-4:4, 3:6-3:4, 3:3-3:5
 ```
 
 Obacht: The character notation does only work for the English and the European layout!
