@@ -6,9 +6,13 @@ Here you can find information about the different games and tipps on how to prog
 To have the optimal user experiences some settings of the PDF reader might need to be changed.
 Besides activating the JavaScript execution on the used document the following settings need to be changed:
 
-### Disable
-- Bearbeiten - Einstellungen - Formulare - Randfarbe für Felder bei mauskontakt anzeigen
-    - Modify - Settings - Formula - Show bordercolor for fields at mousecontact
+### Enable JavaScript
+- Modify - Settings - JavaScript - Activate Acrobat JavaScript
+    - Bearbeiten - Einstellungen - JavaScript - Acrobat JavaScript aktivieren
+
+### Disable Coloring Overrides
+- Modify - Settings - Formula - Show bordercolor for fields at mousecontact
+    - Bearbeiten - Einstellungen - Formulare - Randfarbe für Felder bei mauskontakt anzeigen
 
 ## Known Issues
 If the user tries to click on text, it is possible to get a _floating_ cursor, meaning a line is shown as if the user could input
