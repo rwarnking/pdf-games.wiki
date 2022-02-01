@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/rwarnking/pdf-games/blob/main/docs/images/ascii_donut.png" width="47%"/>
+  <img src="https://github.com/rwarnking/pdf-games/blob/main/docs/images/ascii_donut.gif" width="40%"/>
 </p>
 
 # General Information
