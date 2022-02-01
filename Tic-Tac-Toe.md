@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/rwarnking/pdf-games/blob/main/docs/images/tictactoe.png" width="47%"/>
+  <img src="https://github.com/rwarnking/pdf-games/blob/main/docs/images/tictactoe.gif" width="50%"/>
 </p>
 
 # Game Rules
