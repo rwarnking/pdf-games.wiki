@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/rwarnking/pdf-games/blob/main/docs/images/mills.gif" width="45%"/>
+  <img src="https://github.com/rwarnking/pdf-games/blob/main/docs/images/mills.gif" width="50%"/>
 </p>
 
 # Game Rules
