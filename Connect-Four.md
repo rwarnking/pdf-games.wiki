@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/rwarnking/pdf-games/blob/main/docs/images/connectfour.gif" width="40%"/>
+  <img src="https://github.com/rwarnking/pdf-games/blob/main/docs/images/connectfour.gif" width="50%"/>
 </p>
 
 # Game Rules
