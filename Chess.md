@@ -1,6 +1,6 @@
 <p align="center">
   <!-- TODO change link to master -->
-  <img src="https://github.com/rwarnking/pdf-games/blob/chess/docs/images/chess.gif" width="40%"/>
+  <img src="https://github.com/rwarnking/pdf-games/blob/chess/docs/images/chess.gif" width="50%"/>
 </p>
 
 # Game Rules
