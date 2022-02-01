@@ -1,6 +1,7 @@
 <p align="center">
-  <img src="https://github.com/rwarnking/pdf-games/blob/main/docs/images/particles_snow.png" width="47%"/>
-  <img src="https://github.com/rwarnking/pdf-games/blob/main/docs/images/particles_explosions.png" width="47%"/>
+  <img src="https://github.com/rwarnking/pdf-games/blob/main/docs/images/particles_explosions.gif" width="31%"/>
+  <img src="https://github.com/rwarnking/pdf-games/blob/main/docs/images/particles_flowers.gif" width="31%"/>
+  <img src="https://github.com/rwarnking/pdf-games/blob/main/docs/images/particles_snow.gif" width="31%"/>
 </p>
 
 # General Information
