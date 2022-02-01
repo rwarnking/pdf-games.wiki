@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/rwarnking/pdf-games/blob/main/docs/images/gameoflife.png" width="47%"/>
+  <img src="https://github.com/rwarnking/pdf-games/blob/main/docs/images/gameoflife.gif" width="40%"/>
 </p>
 
 Conway's game of life is a cellular automaton.
